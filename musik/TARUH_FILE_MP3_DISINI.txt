@@ -1,0 +1,1 @@
+Masukkan file lagu .mp3 Anda ke dalam folder ini (contoh: lagu1.mp3, lagu2.mp3), lalu daftarkan namanya di file musik.js.
