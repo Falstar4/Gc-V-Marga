@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Black Rose Society 𓆩V Marga𓆪 — Portal Resmi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <span>🥀</span> BLACK ROSE
+    </a>
+    <div class="nav-actions">
+      <a href="back.html" class="btn-admin-link">⚙ Panel Admin</a>
+    </div>
+  </nav>
+
+  <!-- Main Container (Read-Only dari input back.html) -->
+  <main class="container">
+
+    <!-- Hero / Header -->
+    <header class="hero">
+      <div class="logo-wrapper">
+        <img src="assets/logo.jpg" alt="Black Rose Society V Marga Logo" />
+      </div>
+      <div id="gc-badge" class="hero-badge">𝅄 ·✧ #WELCOME TO THE GROUP 𝅄 ֹ✧</div>
+      <h1 id="gc-name" class="hero-title">Black Rose</h1>
+      <div class="hero-subtitle">
+        <span id="gc-society">SOCIETY</span> • <span id="gc-marga">V MARGA</span>
+      </div>
+      <p id="gc-desc" class="hero-desc"></p>
+
+      <a id="gc-join-btn" href="https://chat.whatsapp.com/EfAQcoauWhtKMqN8rHQfWa" target="_blank" rel="noopener noreferrer" class="btn-join">
+        GABUNG GRUP WHATSAPP
+      </a>
+    </header>
+
+    <!-- Rules Section -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">RULES GRUP</h2>
+        <p id="gc-rules-note" class="section-note">MOHON DI BACA DENGAN BENAR!</p>
+      </div>
+      <ul id="gc-rules-list" class="rules-list">
+        <!-- Diisi otomatis dari app.js / back.html -->
+      </ul>
+    </section>
+
+    <!-- Struktur Pengurus Section -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">STRUKTUR & PENGURUS</h2>
+        <p class="section-note">Jajaran Owner, Admin, dan Bot Resmi</p>
+      </div>
+
+      <div class="hierarchy-grid">
+        <!-- Owner -->
+        <div class="role-card">
+          <h3 class="role-title">OWNER ♔</h3>
+          <ul class="role-list">
+            <li id="gc-owner" class="role-item">uyss♔</li>
+          </ul>
+        </div>
+
+        <!-- Admin -->
+        <div class="role-card">
+          <h3 class="role-title">ADMIN ♛</h3>
+          <ul id="gc-admin-list" class="role-list">
+            <!-- Diisi otomatis -->
+          </ul>
+        </div>
+
+        <!-- Bot -->
+        <div class="role-card">
+          <h3 class="role-title">BOT SYSTEM</h3>
+          <ul class="role-list">
+            <li id="gc-bot" class="role-item">🤖:shiroo</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kartu Intro Section -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">KARTU INTRO WAJIB</h2>
+        <p class="section-note">Salin format di bawah ini dan kirim saat masuk grup</p>
+      </div>
+
+      <div class="intro-box">
+        <pre id="gc-intro-text" class="intro-pre"></pre>
+        <div class="intro-actions">
+          <button id="btn-copy-intro" type="button" class="btn-secondary">
+            📋 SALIN KARTU INTRO
+          </button>
+          <button id="btn-copy-and-join" type="button" class="btn-join">
+            SALIN & MASUK GRUP ➔
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Music Player Bar -->
+  <div class="music-player-bar">
+    <div class="music-info">
+      <div id="music-disc" class="music-disc">🥀</div>
+      <div class="track-details">
+        <div id="track-title" class="track-title">Memuat Playlist...</div>
+        <div id="track-artist" class="track-artist">Black Rose Audio</div>
+      </div>
+    </div>
+
+    <div class="music-controls">
+      <button id="btn-prev" class="ctrl-btn" title="Sebelumnya">⏮</button>
+      <button id="btn-play-pause" class="ctrl-btn play-btn" title="Putar / Jeda">▶</button>
+      <button id="btn-next" class="ctrl-btn" title="Berikutnya">⏭</button>
+    </div>
+
+    <div>
+      <select id="playlist-select" class="playlist-select" aria-label="Pilih Lagu"></select>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="toast-notification"></div>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+  <script src="musik.js"></script>
+</body>
+</html>

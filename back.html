@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Control Panel — Black Rose Society 𓆩V Marga𓆪</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= LOGIN VERIFICATION SCREEN ================= -->
+  <div id="login-section" class="login-wrapper">
+    <div class="login-card">
+      <div class="logo-wrapper" style="width: 110px; height: 110px; margin-bottom: 1rem;">
+        <img src="assets/logo.jpg" alt="Logo" />
+      </div>
+      <h1 class="login-title">ADMIN ACCESS</h1>
+      <p class="login-subtitle">Verifikasi akun pengurus Black Rose 𓆩v marga𓆪</p>
+
+      <form id="admin-login-form">
+        <div class="form-group">
+          <label class="form-label" for="admin-username">USERNAME ADMIN</label>
+          <input type="text" id="admin-username" class="form-input" placeholder="Masukkan username..." required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="admin-password">PASSWORD</label>
+          <input type="password" id="admin-password" class="form-input" placeholder="Masukkan password..." required />
+        </div>
+        <button type="submit" class="btn-primary">MASUK PANEL</button>
+        <p id="login-error" class="error-msg">Username atau password admin salah!</p>
+      </form>
+
+      <div style="margin-top: 1.5rem;">
+        <a href="index.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">
+          ← Kembali ke Halaman Depan
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN DASHBOARD (HIDDEN BEFORE LOGIN) ================= -->
+  <div id="dashboard-section" style="display: none;">
+    <nav class="navbar">
+      <a href="index.html" class="nav-brand">🥀 BLACK ROSE ADMIN</a>
+      <div class="nav-actions">
+        <span style="font-size: 0.82rem; color: var(--text-secondary);">
+          Login sebagai: <strong id="logged-admin-name" style="color: var(--text-primary);"></strong>
+        </span>
+        <a href="index.html" class="btn-admin-link">👁 Lihat Web</a>
+        <button id="btn-logout" type="button" class="btn-danger">Keluar</button>
+      </div>
+    </nav>
+
+    <main class="container">
+      <div class="section">
+        <div class="section-header">
+          <h2 class="section-title">PENGATURAN INFORMASI GRUP</h2>
+          <p class="section-note">Semua perubahan di sini akan otomatis ditampilkan di halaman utama (index.html)</p>
+        </div>
+
+        <form id="gc-editor-form">
+          <!-- Identitas Grup -->
+          <div class="form-group">
+            <label class="form-label">TEKS SAMBUTAN ATAS (BADGE)</label>
+            <input type="text" id="edit-badge" class="form-input" required />
+          </div>
+
+          <div class="hierarchy-grid" style="margin-bottom: 1rem;">
+            <div class="form-group">
+              <label class="form-label">NAMA GRUP</label>
+              <input type="text" id="edit-name" class="form-input" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">SUB JUDUL (SOCIETY)</label>
+              <input type="text" id="edit-society" class="form-input" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">TAG MARGA</label>
+              <input type="text" id="edit-marga" class="form-input" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">DESKRIPSI SINGKAT GRUP</label>
+            <input type="text" id="edit-desc" class="form-input" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">LINK INVITE GRUP WHATSAPP</label>
+            <input type="url" id="edit-link" class="form-input" required />
+          </div>
+
+          <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 2rem 0;" />
+
+          <!-- Pengurus -->
+          <div class="hierarchy-grid" style="margin-bottom: 1rem;">
+            <div class="form-group">
+              <label class="form-label">OWNER GRUP</label>
+              <input type="text" id="edit-owner" class="form-input" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">BOT GRUP</label>
+              <input type="text" id="edit-bot" class="form-input" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">DAFTAR ADMIN GRUP</label>
+            <div id="admins-editor-list"></div>
+            <button type="button" id="btn-add-admin" class="btn-add">+ Tambah Admin</button>
+          </div>
+
+          <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 2rem 0;" />
+
+          <!-- Rules -->
+          <div class="form-group">
+            <label class="form-label">CATATAN HEADER RULES</label>
+            <input type="text" id="edit-rules-note" class="form-input" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">DAFTAR PERATURAN (RULES)</label>
+            <div id="rules-editor-list"></div>
+            <button type="button" id="btn-add-rule" class="btn-add">+ Tambah Rule Baru</button>
+          </div>
+
+          <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 2rem 0;" />
+
+          <!-- Kartu Intro -->
+          <div class="form-group">
+            <label class="form-label">FORMAT KARTU INTRO</label>
+            <textarea id="edit-intro" class="form-textarea" required></textarea>
+          </div>
+
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;">
+            <button type="submit" class="btn-primary" style="flex: 2;">💾 SIMPAN PERUBAHAN</button>
+            <button type="button" id="btn-reset-default" class="btn-secondary" style="flex: 1; justify-content: center;">
+              ↺ RESET DEFAULT
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="toast-notification"></div>
+
+  <script src="app.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
